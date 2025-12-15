@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>stdout</title>
+  <style>
+    body {
+      margin: 0;
+      background: black;
+      color: #ff4d6d;
+      font-family: "Courier New", monospace;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      display: flex;
+      gap: 40px;
+      align-items: center;
+    }
+
+    pre {
+      font-size: 16px;
+      line-height: 16px;
+      white-space: pre;
+    }
+
+    .cat-section {
+      opacity: 0;
+      transition: opacity 1.5s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #ffd6e0;
+      font-size: 14px;
+    }
+
+    .cat-section img {
+      width: 200px;
+      margin-bottom: 12px;
+      border-radius: 8px;
+      filter: drop-shadow(0 0 10px #ff4d6d);
+    }
+
+    .meow {
+      white-space: pre;
+      text-align: center;
+    }
+
+    .love {
+      margin-top: 30px;
+      font-size: 18px;
+      letter-spacing: 2px;
+      opacity: 0;
+      transition: opacity 2s ease;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <pre id="heart"></pre>
+
+  <div class="cat-section" id="cat">
+    <img src="cat.jpeg" alt="cat">
+    <div class="meow" id="meow"></div>
+  </div>
+</div>
+
+<div class="love" id="love">I LOVE YOU</div>
+
+<script>
+  const pre = document.getElementById("heart");
+  const heartChar = "♥";
+
+  const width = 61;
+  const height = 31;
+  const output = [];
+
+  for (let y = height / 2; y >= -height / 2; y--) {
+    let line = "";
+    for (let x = -width / 2; x <= width / 2; x++) {
+      const a = x * 0.05;
+      const b = y * 0.1;
+      const formula =
+        Math.pow(a * a + b * b - 1, 3) -
+        a * a * b * b * b;
+      line += formula <= 0 ? heartChar : " ";
+    }
+    output.push(line);
+  }
+
+  let row = 0;
+
+  function drawHeart() {
+    if (row >= output.length) {
+      showCat();
+      return;
+    }
+    pre.textContent += output[row] + "\n";
+    row++;
+    setTimeout(drawHeart, 45);
+  }
+
+  function showCat() {
+    const cat = document.getElementById("cat");
+    const meowBox = document.getElementById("meow");
+
+    cat.style.opacity = 1;
+
+    let count = 0;
+    const max = 10;
+
+    function typeMeow() {
+      if (count >= max) {
+        showLove();
+        return;
+      }
+      meowBox.textContent += "meow meow meow\n";
+      count++;
+      setTimeout(typeMeow, 120);
+    }
+
+    typeMeow();
+  }
+
+  function showLove() {
+    document.getElementById("love").style.opacity = 1;
+  }
+
+  drawHeart();
+</script>
+
+</body>
+</html>
